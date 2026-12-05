@@ -1,0 +1,259 @@
+.printer-stage {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  padding: clamp(24px, 4vw, 48px) var(--gutter) 48px;
+  min-height: calc(100dvh - 120px);
+  align-content: start;
+}
+.printer-stage__kicker { text-align: center; }
+.printer-stage__skip { position: fixed; right: calc(16px + var(--safe-right)); bottom: calc(16px + var(--safe-bottom)); z-index: 30; background: var(--paper-light); }
+
+.printer {
+  /* strip width scales with BOTH viewport width and height so the whole machine fits on screen */
+  --sw: clamp(72px, min(22vw, calc((100dvh - 300px) / 4.45)), 150px);
+  --sh: calc(var(--sw) * 3);
+  --slot-y: calc(var(--sw) * 0.82);
+  position: relative;
+  width: calc(var(--sw) * 2.9);
+  height: calc(var(--slot-y) + var(--sh) + var(--sw) * 0.62);
+}
+.printer__machine { position: absolute; inset: 0; }
+
+/* ── casing ── */
+.printer__body {
+  position: absolute;
+  inset: 0 0 calc(var(--sw) * 0.3) 0;
+  border-radius: calc(var(--sw) * 0.2) calc(var(--sw) * 0.2) 12px 12px;
+  background:
+    radial-gradient(120% 60% at 30% 0%, rgba(255, 255, 255, 0.55), transparent 60%),
+    linear-gradient(90deg, rgba(120, 90, 55, 0.18), transparent 8%, transparent 92%, rgba(120, 90, 55, 0.22)),
+    linear-gradient(180deg, #f7ecd6 0%, #ecdcbd 38%, #dfcba7 100%);
+  border: 1px solid #a68c68;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -6px 12px rgba(120, 85, 45, 0.25),
+    0 2px 0 #b59c78,
+    0 30px 40px -18px rgba(41, 35, 31, 0.55),
+    0 60px 80px -40px rgba(41, 35, 31, 0.4);
+}
+.printer__body::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: var(--tex-scratch), var(--tex-fibre), var(--tex-mottle);
+  background-size: 420px 300px, 240px, 600px;
+  mix-blend-mode: multiply;
+  opacity: 0.45;
+  pointer-events: none;
+}
+.printer__cap {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: calc(var(--slot-y) - 12px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 calc(var(--sw) * 0.18);
+}
+.printer__plate {
+  grid-column: 2;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 6px 14px 5px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #d9d2c3, #a9a090 50%, #c9c1b0);
+  border: 1px solid #6f6555;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 2px rgba(0, 0, 0, 0.35);
+  color: #3a322a;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+.printer__plate-brand { font-family: var(--font-display); font-size: calc(var(--sw) * 0.13); letter-spacing: 0.22em; line-height: 1; }
+.printer__plate-sub { font-family: var(--font-type); font-size: calc(var(--sw) * 0.055); letter-spacing: 0.18em; text-transform: uppercase; }
+.printer__lamp {
+  grid-column: 3;
+  justify-self: end;
+  width: calc(var(--sw) * 0.09);
+  height: calc(var(--sw) * 0.09);
+  border-radius: 50%;
+  background-color: #6b2a24;
+  border: 2px solid #8f8576;
+  box-shadow: inset 0 -2px 3px rgba(0, 0, 0, 0.4);
+}
+.printer__screw {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f2ede4, #9b9284 60%, #5e564b);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+}
+.printer__screw::after {
+  content: '';
+  position: absolute;
+  left: 2px; right: 2px; top: 50%;
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: #4a4238;
+  transform: rotate(35deg);
+}
+.printer__screw--tl { top: 12px; left: 12px; }
+.printer__screw--tr { top: 12px; right: 12px; }
+.printer__screw--bl { bottom: 12px; left: 12px; }
+.printer__screw--br { bottom: 12px; right: 12px; }
+.printer__label {
+  position: absolute;
+  left: 0; right: 0;
+  top: calc(var(--slot-y) - 30px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-type);
+  font-size: calc(var(--sw) * 0.05);
+  letter-spacing: 0.14em;
+  color: var(--muted-brown);
+}
+.printer__serial {
+  position: absolute;
+  right: calc(var(--sw) * 0.2);
+  bottom: calc(var(--sw) * 0.36);
+  font-family: var(--font-type);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--muted-brown);
+  opacity: 0.8;
+}
+.printer__vents {
+  position: absolute;
+  left: calc(var(--sw) * 0.2);
+  top: calc(var(--slot-y) * 0.32);
+  width: calc(var(--sw) * 0.36);
+  height: calc(var(--slot-y) * 0.34);
+  background: repeating-linear-gradient(180deg, #3d3128 0 2px, transparent 2px 6px);
+  border-radius: 2px;
+  opacity: 0.55;
+}
+
+/* ── slot: dark mouth + polished rails ── */
+.printer__slot {
+  position: absolute;
+  top: calc(var(--slot-y) - 10px);
+  left: 6%;
+  right: 6%;
+  height: 20px;
+  z-index: 2;
+}
+.printer__slot-mouth {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #050403 0%, #1b1511 60%, #2a211a 100%);
+  box-shadow:
+    inset 0 4px 8px rgba(0, 0, 0, 0.9),
+    0 1px 0 rgba(255, 255, 255, 0.7),
+    0 -1px 0 rgba(90, 65, 40, 0.4);
+}
+.printer__rail {
+  position: absolute;
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #f4f1ea, #a59d90 45%, #6d665c 55%, #c9c3b8);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+.printer__rail--top { left: -6px; right: -6px; top: -4px; }
+.printer__rail--lip {
+  top: calc(var(--slot-y) + 4px);
+  left: calc(6% - 6px);
+  right: calc(6% - 6px);
+  z-index: 4;
+}
+
+/* ── paper exit window (clips above the slot only) ── */
+.printer__exit {
+  position: absolute;
+  top: calc(var(--slot-y) + 4px);
+  left: 6%;
+  right: 6%;
+  height: calc(var(--sh) + var(--sw));
+  z-index: 3;
+  clip-path: inset(0 -60px -400px -60px);
+  pointer-events: none;
+}
+.pstrip {
+  position: absolute;
+  top: 0;
+  width: var(--sw);
+  height: var(--sh);
+  transform-origin: 50% 0;
+  visibility: hidden; /* shown by GSAP once positioned inside the machine */
+  filter: drop-shadow(0 6px 6px rgba(41, 35, 31, 0.35)) drop-shadow(0 1px 1px rgba(41, 35, 31, 0.3));
+  will-change: transform;
+}
+.pstrip--a { left: 4%; }
+.pstrip--b { right: 4%; }
+.pstrip img { width: 100%; height: 100%; user-select: none; }
+.pstrip__veil {
+  position: absolute;
+  background: linear-gradient(180deg, #efe4cf, #e8dcc3);
+  mix-blend-mode: normal;
+}
+.pstrip__curl {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0.08) 3%, transparent 9%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.1), transparent 12%, transparent 88%, rgba(0, 0, 0, 0.12)),
+    linear-gradient(180deg, transparent 70%, rgba(255, 255, 255, 0.06));
+  pointer-events: none;
+}
+
+/* ── collection tray ── */
+.printer__tray {
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  bottom: 0;
+  height: calc(var(--sw) * 0.62);
+  z-index: 5;
+}
+.printer__tray-lip {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%);
+  background:
+    linear-gradient(180deg, #8a7a66 0, #c9b898 8%, #e7d7b8 22%, #d6c3a0 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5);
+}
+.printer__tray::before {
+  content: '';
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  bottom: -14px;
+  height: 18px;
+  background: radial-gradient(ellipse at 50% 0, rgba(41, 35, 31, 0.45), transparent 70%);
+}
+.printer__tray-label {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 30%;
+  text-align: center;
+  font-family: var(--font-type);
+  font-size: calc(var(--sw) * 0.06);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--dark-brown);
+  opacity: 0.7;
+}
+
+/* ── finale ── */
+.printer__done { display: grid; justify-items: center; gap: 14px; text-align: center; position: relative; }
+.printer__done-text { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 0.9; }
+.printer__done-stamp { position: absolute; top: -30px; right: -40px; font-size: 1rem; transform: rotate(12deg); }
+@media (max-width: 560px) {
+  .printer__done-stamp { right: -6px; top: -26px; }
+}
+@media (max-width: 560px) { .printer__label, .printer__vents, .printer__serial { display: none; } .printer__plate { padding: 4px 8px; } }

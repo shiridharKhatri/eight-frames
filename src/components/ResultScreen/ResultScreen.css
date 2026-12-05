@@ -1,0 +1,75 @@
+.result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 56px) var(--gutter) 56px;
+}
+.result__table {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 200px));
+  justify-content: center;
+  gap: clamp(18px, 3vw, 40px);
+  padding: 24px 12px 56px;
+}
+.result__strip--b { margin-top: 36px; }
+.result__tape {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 110px;
+  height: 30px;
+  margin-left: -55px;
+  background: rgba(214, 190, 130, 0.7);
+  transform: rotate(-4deg);
+  clip-path: polygon(2% 0, 98% 6%, 100% 50%, 97% 100%, 1% 94%, 0 50%);
+  box-shadow: 0 1px 2px rgba(41, 35, 31, 0.15);
+}
+.result__stamp {
+  --rot: -10deg;
+  position: absolute;
+  right: 4px;
+  bottom: 8px;
+  max-width: calc(100% - 8px);
+  white-space: nowrap;
+  font-size: 0.95rem;
+  animation: stamp-in 0.6s 0.9s var(--ease-mech) both;
+}
+.result__panel { display: grid; gap: 22px; align-content: center; max-width: 540px; }
+.result__kicker { display: inline-flex; align-items: center; gap: 8px; }
+.result__title { font-size: clamp(3rem, 6.4vw, 5.6rem); }
+.result__note { font-size: 1.6rem; color: var(--burgundy); transform: rotate(-2deg); margin-top: -8px; }
+.result__group { display: grid; gap: 10px; }
+.result__buttons { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.result__size { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.result__new { justify-self: start; }
+.result__privacy { max-width: 40em; line-height: 1.6; }
+
+.print-sheet { display: none; }
+
+@media (max-width: 900px) {
+  .result { grid-template-columns: minmax(0, 1fr); }
+  .result__table { grid-template-columns: repeat(2, minmax(0, 160px)); }
+}
+@media (max-width: 420px) {
+  .result__table { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+}
+
+@media print {
+  @page { size: auto; margin: 10mm; }
+  body * { visibility: hidden !important; }
+  .print-sheet, .print-sheet * { visibility: visible !important; }
+  .print-sheet {
+    display: flex !important;
+    position: fixed;
+    inset: 0;
+    gap: 8mm;
+    justify-content: center;
+    align-items: flex-start;
+    background: #fff;
+  }
+  .print-sheet img { height: 95vh; width: auto; box-shadow: none; }
+}

@@ -1,0 +1,67 @@
+.films { display: grid; gap: 12px; }
+.films__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.films__note { font-size: 0.86rem; color: var(--ink-soft); }
+.films__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.film-box {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+  padding: 8px 8px 7px;
+  min-height: 64px;
+  text-align: left;
+  background: var(--paper-light);
+  border: 1px solid var(--border);
+  border-radius: 1px;
+  transition: border-color 140ms, background 140ms, transform 120ms;
+  -webkit-tap-highlight-color: transparent;
+}
+.film-box::after {
+  /* film-box flap */
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 14px; height: 14px;
+  background: linear-gradient(225deg, var(--paper) 50%, rgba(57, 42, 34, 0.15) 50%);
+}
+.film-box:hover:not(:disabled) { border-color: var(--dark-brown); }
+.film-box:active:not(:disabled) { transform: translateY(1px); }
+.film-box:disabled { opacity: 0.55; }
+.film-box[aria-checked='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--cream);
+}
+.film-box[aria-checked='true'] .film-box__stock { color: var(--mustard); }
+.film-box__swatch { display: flex; gap: 0; height: 6px; width: 100%; margin-bottom: 4px; }
+.film-box__swatch i { flex: 1; }
+.film-box__name { font-family: var(--font-display); font-size: 0.86rem; letter-spacing: 0.05em; text-transform: uppercase; line-height: 1.1; }
+.film-box__stock { font-family: var(--font-type); font-size: 0.6rem; letter-spacing: 0.1em; color: var(--label); text-transform: uppercase; }
+
+.films__more summary {
+  cursor: pointer;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+}
+.films__more summary::-webkit-details-marker { display: none; }
+.films__more summary::before { content: '+'; font-family: var(--font-display); font-size: 1rem; color: var(--burgundy); }
+.films__more[open] summary::before { content: '−'; }
+.films__adjust {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 18px;
+  padding: 10px 0 4px;
+  align-items: end;
+}
+
+@media (max-width: 420px) {
+  .films__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .films__adjust { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,13 @@
+.footer {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 18px var(--gutter) calc(22px + var(--safe-bottom));
+}
+.footer__sep { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.footer__sep span { flex: 1; height: 5px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); opacity: 0.75; }
+.footer__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; }
+.footer__brand { font-family: var(--font-type); font-size: 0.74rem; letter-spacing: 0.14em; color: var(--ink-soft); }
+.footer__mark { font-family: var(--font-display); letter-spacing: 0.28em; color: var(--ink); font-size: 0.9rem; }
+.footer__made { color: var(--ink-soft); }
+.footer__actions { display: flex; gap: 8px; }
+.footer__btn { min-height: 36px; font-size: 0.7rem; }

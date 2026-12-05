@@ -1,0 +1,31 @@
+.app {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+  overflow-x: clip; /* decorative rotations never cause sideways scrolling */
+}
+.app__main { position: relative; z-index: 1; flex: 1; }
+.app__view { min-height: 100%; }
+.app__loading { padding: 40px; text-align: center; }
+.app .footer { position: relative; z-index: 1; }
+.app.view-developing { background: #0d0807; }
+.view-developing::before, .view-developing::after, .view-developing .page-vignette { display: none; }
+.view-developing .footer { color: #f3c9b5; }
+.view-developing .footer * { color: #f3c9b5 !important; border-color: rgba(243, 201, 181, 0.45) !important; background-color: transparent; }
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--font-type);
+  text-decoration: none;
+}
+.skip-link:focus { top: 12px; }

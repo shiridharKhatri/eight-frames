@@ -1,0 +1,21 @@
+@keyframes reel-spin { to { transform: rotate(360deg); } }
+@keyframes rec-blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0.15; } }
+@keyframes paper-breathe { 0%, 100% { transform: rotate(var(--rot, 0deg)) translateY(0); } 50% { transform: rotate(var(--rot, 0deg)) translateY(-1px); } }
+@keyframes stamp-in {
+  0% { opacity: 0; transform: rotate(var(--rot, -8deg)) scale(1.6); }
+  60% { opacity: 0.95; transform: rotate(var(--rot, -8deg)) scale(0.96); }
+  100% { opacity: 0.88; transform: rotate(var(--rot, -8deg)) scale(1); }
+}
+@keyframes flicker { 0%, 100% { opacity: 0.92; } 40% { opacity: 1; } 42% { opacity: 0.78; } 44% { opacity: 1; } }
+@keyframes safelight { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.8; } }
+@keyframes caret { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+@keyframes vu-idle { 0%, 100% { transform: rotate(-38deg); } 50% { transform: rotate(-34deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

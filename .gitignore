@@ -1,0 +1,9 @@
+node_modules
+dist
+tests/results
+tests/report
+tests/screenshots/*.png
+.DS_Store
+.claude
+scripts/.over.mjs
+.impeccable

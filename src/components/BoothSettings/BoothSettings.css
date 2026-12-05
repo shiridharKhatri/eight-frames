@@ -1,0 +1,17 @@
+.booth-settings { border-top: 1px dashed rgba(57, 42, 34, 0.35); padding-top: 8px; }
+.booth-settings summary {
+  cursor: pointer;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+}
+.booth-settings summary::-webkit-details-marker { display: none; }
+.booth-settings summary::before { content: '+'; font-family: var(--font-display); font-size: 1rem; color: var(--burgundy); }
+.booth-settings[open] summary::before { content: '−'; }
+.booth-settings__body { display: grid; gap: 14px; padding: 8px 0 4px; }
+.booth-settings__group { border: 0; padding: 0; margin: 0; display: grid; gap: 6px; }
+.booth-settings__group legend { margin-bottom: 6px; }
+.booth-settings__toggles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 16px; }
+@media (max-width: 420px) { .booth-settings__toggles { grid-template-columns: 1fr; } }

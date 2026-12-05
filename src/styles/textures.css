@@ -1,0 +1,63 @@
+/* Procedural textures — SVG turbulence, no bitmap downloads. Kept low-opacity so text stays readable. */
+:root {
+  --tex-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .22 0 0 0 0 .16 0 0 0 0 .1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --tex-mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .18 0 0 0 .9 -.32'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  --tex-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 .55'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --tex-scratch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='300'%3E%3Cg stroke='%23392A22' stroke-linecap='round' fill='none' opacity='.16'%3E%3Cpath d='M20 40 l90 6' stroke-width='.6'/%3E%3Cpath d='M260 210 l120 -14' stroke-width='.5'/%3E%3Cpath d='M140 260 l40 2' stroke-width='.8'/%3E%3Cpath d='M330 60 l50 18' stroke-width='.4'/%3E%3Cpath d='M60 170 l30 -3' stroke-width='.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.paper-texture {
+  position: relative;
+  background-color: var(--paper);
+  isolation: isolate;
+}
+.paper-texture::before,
+.paper-texture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.paper-texture::before {
+  background-image: var(--tex-mottle);
+  background-size: 600px 600px;
+  opacity: 0.38;
+  mix-blend-mode: multiply;
+}
+.paper-texture::after {
+  background-image: var(--tex-fibre);
+  background-size: 240px 240px;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+}
+
+.page-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(118, 84, 48, 0.16) 85%, rgba(80, 55, 30, 0.28) 100%);
+}
+
+.grain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--tex-grain);
+  background-size: 160px 160px;
+  mix-blend-mode: overlay;
+  opacity: 0.35;
+}
+
+:root {
+  --tex-stamp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 0 0 0 2.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+}
+.stamp, .inked {
+  mask-image: var(--tex-stamp) !important;
+  -webkit-mask-image: var(--tex-stamp) !important;
+  mask-size: 200px !important;
+  -webkit-mask-size: 200px !important;
+  mask-mode: alpha !important;
+}

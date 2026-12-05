@@ -1,0 +1,39 @@
+:root {
+  --paper: #F1E3CC;
+  --paper-light: #F8EEDC;
+  --aged-paper: #D8C5A5;
+  --cream: #FFF5E4;
+  --ink: #29231F;
+  --dark-brown: #392A22;
+  --muted-brown: #806B58;
+  --burgundy: #762F36;
+  --vintage-red: #A3433D;
+  --olive: #77795A;
+  --mustard: #C4A05C;
+  --film-black: #1C1A17;
+  --border: #B8A58A;
+
+  /* Text-safe tints (all pass 4.5:1 against --paper) */
+  --ink-soft: #5A4A3E;
+  --label: #6B584A;
+
+  --font-display: 'Anton', 'Oswald', 'Impact', 'Arial Narrow', sans-serif;
+  --font-serif: 'Playfair Display', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-type: 'Special Elite', 'Courier New', Courier, monospace;
+  --font-hand: 'Caveat', 'Bradley Hand', 'Segoe Print', cursive;
+
+  --radius-machine: 18px;
+  --radius-small: 2px;
+
+  --shadow-paper: 0 1px 0 rgba(255, 250, 240, 0.6) inset, 0 1px 2px rgba(41, 35, 31, 0.18), 0 8px 18px -10px rgba(41, 35, 31, 0.35);
+  --shadow-print: 0 2px 3px rgba(41, 35, 31, 0.22), 0 18px 30px -14px rgba(41, 35, 31, 0.45);
+
+  --ease-mech: cubic-bezier(0.55, 0.05, 0.25, 1);
+  --ease-paper: cubic-bezier(0.22, 0.8, 0.3, 1);
+
+  --gutter: clamp(16px, 4vw, 56px);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}

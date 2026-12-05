@@ -1,0 +1,79 @@
+.darkroom {
+  position: relative;
+  min-height: calc(100dvh - 120px);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 26px;
+  padding: 40px var(--gutter);
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 30%, #3a1512 0%, #1a0c0a 55%, #0d0807 100%);
+  color: #f3c9b5;
+  overflow: hidden;
+}
+.darkroom__safelight {
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  width: 520px;
+  height: 320px;
+  margin-left: -260px;
+  background: radial-gradient(ellipse at 50% 30%, rgba(214, 48, 32, 0.55), transparent 70%);
+  animation: safelight 4s ease-in-out infinite;
+  pointer-events: none;
+}
+.darkroom__kicker { color: #c8847a; }
+.darkroom__title { color: #f6d9c8; font-size: clamp(2.4rem, 6vw, 4.6rem); line-height: 0.9; position: relative; }
+.darkroom__machine {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  width: min(880px, 92vw);
+  gap: 0;
+}
+.reel { width: clamp(70px, 12vw, 120px); animation: reel-spin 2.4s linear infinite; }
+.reel--right { animation-duration: 1.8s; }
+.reel__rim { fill: #2a2420; stroke: #6b5c4e; stroke-width: 3; }
+.reel__film { fill: #3b2418; }
+.reel__hole { fill: #120b09; }
+.reel__hub { fill: #8a7a6a; }
+.reel__key { fill: #2a2420; }
+.darkroom__gate {
+  position: relative;
+  overflow: hidden;
+  height: clamp(74px, 11vw, 112px);
+  background: #160d0a;
+  border-top: 2px solid #3a2a22;
+  border-bottom: 2px solid #3a2a22;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.darkroom__film {
+  display: flex;
+  height: 100%;
+  width: max-content;
+  padding: 0 8px;
+  gap: 6px;
+  background:
+    radial-gradient(circle, #160d0a 3px, transparent 3.5px) 0 4px / 16px 10px repeat-x,
+    radial-gradient(circle, #160d0a 3px, transparent 3.5px) 0 calc(100% - 4px) / 16px 10px repeat-x,
+    #5a2c17;
+}
+.neg {
+  position: relative;
+  display: grid;
+  align-content: center;
+  padding: 12px 0;
+  height: 100%;
+}
+.neg__img { height: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: #2a160c; }
+.neg__img canvas { width: 100%; height: 100%; filter: invert(1) sepia(0.9) saturate(2.4) hue-rotate(-14deg) contrast(0.9) brightness(0.85); }
+.neg--mono .neg__img canvas { filter: invert(1) sepia(0.6) contrast(0.9); }
+.neg__num { position: absolute; bottom: 0; right: 4px; font-family: var(--font-type); font-size: 0.55rem; color: #e8a65a; }
+.darkroom__progress { display: grid; gap: 10px; width: min(420px, 86vw); }
+.darkroom__bar { height: 3px; background: rgba(243, 201, 181, 0.2); overflow: hidden; }
+.darkroom__bar span { display: block; height: 100%; background: #e9735f; transform-origin: 0 50%; transition: transform 300ms var(--ease-mech); }
+.darkroom__msg { font-family: var(--font-type); font-size: 0.85rem; letter-spacing: 0.08em; color: #f3c9b5; min-height: 1.3em; }
+.darkroom__skip { color: #f3c9b5; border-color: rgba(243, 201, 181, 0.5); }
+.darkroom__skip:hover:not(:disabled) { background: #f3c9b5; color: #1a0c0a; }

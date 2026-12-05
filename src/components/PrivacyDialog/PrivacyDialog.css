@@ -1,0 +1,15 @@
+.privacy {
+  width: min(520px, calc(100vw - 32px));
+  padding: 28px 26px 24px;
+  border: 1px solid var(--border);
+  background-color: var(--paper-light);
+  color: var(--ink);
+  box-shadow: var(--shadow-print);
+}
+.privacy[open] { display: grid; gap: 14px; }
+.privacy::backdrop { background: rgba(28, 26, 23, 0.5); }
+.privacy__close { position: absolute; top: 12px; right: 12px; }
+.privacy__title { font-size: 2.2rem; padding-right: 40px; }
+.privacy__list { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 0.95rem; color: var(--ink-soft); }
+.privacy__list li::marker { content: '✦  '; color: var(--burgundy); }
+.privacy .btn { justify-self: start; }
